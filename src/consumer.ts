@@ -7,10 +7,12 @@ const consumer = kafka.consumer({
 
 async function startConsumer() {
   try {
+
+    console.log("Starting Kafka consumer...");
     await consumer.connect();
     await consumer.subscribe({
       topic: process.env.KAFKA_TOPIC ?? "default-topic",
-      fromBeginning: false,
+      fromBeginning: true,
     });
     await consumer.run({
       eachMessage: async ({ topic, partition, message }) => {
